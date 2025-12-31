@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Pro LRU Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="theme-btn" onclick="toggleTheme()">🌓</button>
+    <h1 style="color:var(--accent)">LRU Cache Visualizer</h1>
+
+    <div class="panel">
+        <div class="controls">
+            <input type="number" id="capInput" value="3" placeholder="Capacity">
+            <button onclick="init()">Initialize Cache</button>
+        </div>
+        <hr style="opacity: 0.1; margin: 15px 0;">
+        <div class="controls">
+            <input type="text" id="keyInput" placeholder="Key">
+            <input type="text" id="valInput" placeholder="Value">
+            <button onclick="put()" style="background:var(--success)">Put Data</button>
+            <button onclick="get()" style="background:var(--card); border:1px solid var(--border); color:var(--text)">Get Data</button>
+        </div>
+    </div>
+
+    <div class="panel stats-grid">
+        <div>Hits: <b id="hits" style="color:var(--success)">0</b></div>
+        <div>Misses: <b id="misses" style="color:var(--danger)">0</b></div>
+        <div>Hit Ratio: <b id="ratio">0%</b></div>
+    </div>
+
+    <div id="cache-display"></div>
+
+    <div class="panel article">
+            <h2>🧠 Why LRU Cache?</h2>
+            <p>In real-world systems like <b>Redis</b>, <b>Browser History</b>, and <b>Operating Systems</b>, memory is expensive. An <b>LRU (Least Recently Used)</b> cache ensures that we keep the most relevant data quickly accessible while discarding what hasn't been used in a while.</p>
+            
+            <h3>How the Algorithm Works:</h3>
+            <ul>
+                <li><b>Doubly Linked List:</b> Keeps track of the "age" of items. The head is <b>Most Recently Used (MRU)</b>, the tail is <b>Least Recently Used (LRU)</b>.</li>
+                <li><b>Hash Map:</b> Provides <b>O(1)</b> access to any node in the list.</li>
+            </ul>
+
+            <div style="margin-top: 20px;">
+                <p><b>Learn More:</b></p>
+                <a href="https://www.youtube.com/watch?v=xDEuM5qa0zg" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: bold;">📺 Watch Algorithm Deep-Dive on YouTube</a>
+            </div>
+        </div>
+
+    <script src="core/Node.js"></script>
+    <script src="core/LRUCache.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
